@@ -1,17 +1,19 @@
-import lightgbm as lgb
-import pandas as pd
-import json
 import os
+import json
+import numpy as np
+import pandas as pd
+import onnxruntime as ort
 
 # Setup Path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTIFACTS_DIR = os.path.join(BASE_DIR, "artifacts")
 
-MODEL_PATH = os.path.join(ARTIFACTS_DIR, "lgbm_final_18fitur_split7030_weatherfix_v2.txt")
+MODEL_PATH = os.path.join(ARTIFACTS_DIR, "model_final.onnx")
 FEATURES_PATH = os.path.join(ARTIFACTS_DIR, "features_final_18fitur.json")
 
-print("[INFO] Loading LightGBM Model...")
-model = lgb.Booster(model_file=MODEL_PATH)
+print("[INFO] Loading ONNX Model...")
+session = ort.InferenceSession(MODEL_PATH)
+input_name = session.get_inputs()[0].name
 
 with open(FEATURES_PATH, 'r') as f:
     expected_features = json.load(f)
@@ -35,6 +37,12 @@ BASELINE = {
     'windspeed_avg_ms': 2,
 }
 
+def _run_onnx_predict(df_features: pd.DataFrame) -> float:
+    # Konversi DataFrame ke numpy array float32 untuk input ONNX
+    data = df_features.to_numpy(dtype=np.float32)
+    preds = session.run(None, {input_name: data})
+    return float(preds[0][0])
+
 def predict_multiplier(input_data: dict) -> float:
     """
     Multiplier = prediksi kondisi AKTUAL / prediksi kondisi BASELINE (netral).
@@ -55,9 +63,9 @@ def predict_multiplier(input_data: dict) -> float:
     for col, val in BASELINE.items():
         row_baseline[col] = val
 
-    # 3. Model memprediksi kedua skenario (output berupa harga mentah USD)
-    pred_actual = model.predict(row_actual)[0]
-    pred_baseline = model.predict(row_baseline)[0]
+    # 3. Model memprediksi kedua skenario via ONNX runtime
+    pred_actual = _run_onnx_predict(row_actual)
+    pred_baseline = _run_onnx_predict(row_baseline)
 
     # 4. Return rasio (multiplier)
     return float(pred_actual / pred_baseline)
