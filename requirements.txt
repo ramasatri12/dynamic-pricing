@@ -1,5 +1,6 @@
-# requirements.txt — pastikan versi lightgbm SPESIFIK dan terbaru, jangan tanpa versi
-fastapi
-lightgbm>=4.5.0
-pandas
-pydantic
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+pydantic==2.6.1
+lightgbm==4.3.0
+pandas==2.2.0
+pyarrow==15.0.0
