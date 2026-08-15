@@ -1,0 +1,20 @@
+[
+  "trip_miles",
+  "hour",
+  "day_of_week",
+  "month",
+  "is_weekend",
+  "is_rush_hour",
+  "is_night",
+  "is_special_event",
+  "trip_time_min",
+  "temp_min_c",
+  "temp_max_c",
+  "temp_avg_c",
+  "humidity_avg_pct",
+  "precipitation_mm",
+  "windspeed_avg_ms",
+  "jakarta_cluster_pu",
+  "jakarta_cluster_do",
+  "is_cross_zone"
+]

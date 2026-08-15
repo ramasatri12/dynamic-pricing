@@ -1,0 +1,30 @@
+{
+  "tiers": [
+    {
+      "min": 0.0,
+      "max": 0.8,
+      "factor": 1.0,
+      "label": "normal"
+    },
+    {
+      "min": 0.8,
+      "max": 1.2,
+      "factor": 1.1,
+      "label": "moderate"
+    },
+    {
+      "min": 1.2,
+      "max": 1.5,
+      "factor": 1.25,
+      "label": "high"
+    },
+    {
+      "min": 1.5,
+      "max": 99.0,
+      "factor": 1.5,
+      "label": "peak"
+    }
+  ],
+  "computed_from": "train_70pct_weatherfix_v2",
+  "avg_demand_per_slot": 10884.982142857143
+}
