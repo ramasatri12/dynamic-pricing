@@ -68,4 +68,6 @@ def predict_multiplier(input_data: dict) -> float:
     pred_baseline = _run_onnx_predict(row_baseline)
 
     # 4. Return rasio (multiplier)
-    return float(pred_actual / pred_baseline)
+    multiplier = float(pred_actual / pred_baseline)
+
+    return multiplier, pred_actual, pred_baseline
