@@ -70,4 +70,4 @@ def predict_multiplier(input_data: dict) -> float:
     # 4. Return rasio (multiplier)
     multiplier = float(pred_actual / pred_baseline)
 
-    return multiplier, pred_actual, pred_baseline
+    return float(pred_actual / pred_baseline)
